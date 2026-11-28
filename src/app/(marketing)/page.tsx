@@ -52,7 +52,7 @@ const FEATURES = [
 
 const COMING_SOON = [
   { icon: "📖", label: "Grammar lessons with Cô Tươi and Thầy Vinh" },
-  { icon: "🎧", label: "Reading and listening practice" },
+  { icon: "🎧", label: "Reading, writing and listening practice" },
   { icon: "📱", label: "iPhone and Android apps" },
 ];
 

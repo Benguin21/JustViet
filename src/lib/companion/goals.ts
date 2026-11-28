@@ -3,7 +3,7 @@
  *
  * Four things are kept apart on purpose:
  *   1. Progress     what the learner actually did today (new Vocab cards studied, Grammar
- *                   lessons and reviews, Reading and Listening). Read-only here.
+ *                   lessons and reviews, Reading, Writing and Listening). Read-only here.
  *   2. Eligibility  whether that progress meets today's target. This unlocks feeding Rồng Con.
  *   3. Claims       whether they ticked an eligible goal to feed Rồng Con. Unticking only drops
  *                   the claim; progress is never touched.
@@ -87,7 +87,7 @@ export function activeGoals(settings: GoalSettings): GoalId[] {
 
 /**
  * Today's verified progress per goal: Vocab counts the new cards studied (a card's first ever
- * review), Grammar its lessons and reviews, Skills its Reading and Listening activities.
+ * review), Grammar its lessons and reviews, Skills its Reading, Writing and Listening activities.
  */
 export type Progress = PerGoal<number>;
 

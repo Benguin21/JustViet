@@ -27,6 +27,7 @@ import {
   skillEventId,
   vocabEventId,
   type ActivityKind,
+  type SkillKind,
   type XpEvent,
 } from "./events";
 
@@ -53,7 +54,7 @@ export interface DayRecord {
   bonus: PerGoal<number>;
   /** Flashcard XP paid today (at most FLASHCARD_XP_CAP). */
   flash: number;
-  /** Grammar lessons and reviews, Reading and Listening activities completed today. */
+  /** Grammar lessons and reviews, Reading, Writing and Listening activities completed today. */
   done: { grammar: number; skills: number };
   /** Home's own bookkeeping: the dish each goal was fed, and the lines already said today. */
   items: Partial<Record<GoalId, string>>;
@@ -209,10 +210,10 @@ export function planGrammarLesson(
   return { event, total: moved(ctx.total, event), day };
 }
 
-/** A Reading or Listening activity finished: 30 XP, once per activity per day. */
+/** A Reading, Writing or Listening activity finished: 30 XP, once per activity per day. */
 export function planSkill(
   ctx: Ctx,
-  kind: "skills.reading" | "skills.listening",
+  kind: SkillKind,
   activityId: string,
   alreadyPaid: boolean,
 ): Plan | null {

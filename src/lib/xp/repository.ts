@@ -24,7 +24,7 @@ import {
 import { db } from "@/lib/firebase";
 import { normalizeGoalSettings, type GoalId, type GoalSettings } from "@/lib/companion/goals";
 import { dayKeyIn, deviceTimeZone, isTimeZone } from "./day";
-import { grammarNewId, grammarReviewId, isCardId, isSourceId, skillEventId, vocabEventId, type XpEvent } from "./events";
+import { grammarNewId, grammarReviewId, isCardId, isSourceId, skillEventId, vocabEventId, type SkillKind, type XpEvent } from "./events";
 import {
   normalizeDay,
   normalizeTotal,
@@ -217,8 +217,8 @@ export async function completeGrammarLesson(uid: string, lessonId: string): Prom
   });
 }
 
-/** A Reading or Listening activity completed: 30 XP, once per activity a day. For the Skills pages. */
-export async function completeSkill(uid: string, kind: "skills.reading" | "skills.listening", activityId: string): Promise<AwardResult> {
+/** A Reading, Writing or Listening activity completed: 30 XP, once per activity a day. For the Skills pages. */
+export async function completeSkill(uid: string, kind: SkillKind, activityId: string): Promise<AwardResult> {
   if (!isSourceId(activityId)) throw new Error("That activity can't earn XP.");
   return run(uid, null, async (tx, l) => {
     const paid = await exists(tx, eventRef(uid, skillEventId(kind, l.ctx.day.day, activityId)));

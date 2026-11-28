@@ -136,11 +136,14 @@ describe("activity XP", () => {
     await assertFails(xp.fetchCompletedGrammarLessons(UID));
   });
 
-  it("pays Reading and Listening 30 each, once per activity a day", async () => {
+  it("pays Reading, Writing and Listening 30 each, once per activity a day", async () => {
     await xp.completeSkill(UID, "skills.reading", "r1");
     await xp.completeSkill(UID, "skills.reading", "r1");
+    await xp.completeSkill(UID, "skills.writing", "w1");
+    await xp.completeSkill(UID, "skills.writing", "w1");
     await xp.completeSkill(UID, "skills.listening", "l1");
-    expect(await total()).toBe(60);
+    expect(await total()).toBe(90);
+    expect(((await read(`users/${UID}/days/${today()}`))?.done as { skills: number }).skills).toBe(3);
   });
 });
 

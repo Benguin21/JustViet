@@ -161,6 +161,7 @@ service cloud.firestore {
           || (e.kind == 'grammar.new' && grammarOk(id, e, a, b, 50, 'grammar-new_' + e.lesson))
           || (e.kind == 'grammar.review' && grammarOk(id, e, a, b, 10, 'grammar-review_' + e.day + '_' + e.lesson) && reviewOk(e))
           || (e.kind == 'skills.reading' && skillOk(id, e, a, b, 'reading_'))
+          || (e.kind == 'skills.writing' && skillOk(id, e, a, b, 'writing_'))
           || (e.kind == 'skills.listening' && skillOk(id, e, a, b, 'listening_'))
           || (e.kind == 'goal.claim' && claimOk(id, e, a, b))
           || (e.kind == 'goal.unclaim' && unclaimOk(id, e, a, b));

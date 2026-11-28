@@ -4,7 +4,7 @@
  * Every XP change is an event, written once and never edited or deleted (firestore.rules):
  *
  *   users/{uid}/xpEvents/{id}  one per award: activity XP (a Vocab card, a Grammar lesson or
- *                              review, a Reading or Listening activity) or a daily goal's bonus
+ *                              review, a Reading, Writing or Listening activity) or a daily goal's bonus
  *                              being claimed or unclaimed
  *   users/{uid}/xp/total       the running total, moved by exactly one event per write
  *   users/{uid}/days/{day}     the day's goal record: targets locked for the day, claims and the
@@ -17,7 +17,8 @@
  */
 import type { GoalId } from "@/lib/companion/goals";
 
-export type ActivityKind = "vocab.card" | "grammar.new" | "grammar.review" | "skills.reading" | "skills.listening";
+export type SkillKind = "skills.reading" | "skills.writing" | "skills.listening";
+export type ActivityKind = "vocab.card" | "grammar.new" | "grammar.review" | SkillKind;
 export type BonusKind = "goal.claim" | "goal.unclaim";
 export type EventKind = ActivityKind | BonusKind;
 
@@ -27,6 +28,7 @@ export const ACTIVITY_XP: Record<ActivityKind, number> = {
   "grammar.new": 50,
   "grammar.review": 10,
   "skills.reading": 30,
+  "skills.writing": 30,
   "skills.listening": 30,
 };
 
@@ -39,6 +41,7 @@ export const ACTIVITY_GOAL: Record<ActivityKind, GoalId> = {
   "grammar.new": "grammar",
   "grammar.review": "grammar",
   "skills.reading": "skills",
+  "skills.writing": "skills",
   "skills.listening": "skills",
 };
 
@@ -97,7 +100,7 @@ export const vocabEventId = (day: string, cardId: string) => `vocab_${day}_${car
 export const grammarNewId = (lessonId: string) => `grammar-new_${lessonId}`;
 /** A lesson reviewed counts once a day. */
 export const grammarReviewId = (day: string, lessonId: string) => `grammar-review_${day}_${lessonId}`;
-/** A Reading or Listening activity counts once a day. */
-export const skillEventId = (kind: "skills.reading" | "skills.listening", day: string, activityId: string) =>
-  `${kind === "skills.reading" ? "reading" : "listening"}_${day}_${activityId}`;
+/** A Reading, Writing or Listening activity counts once a day. */
+export const skillEventId = (kind: SkillKind, day: string, activityId: string) =>
+  `${kind.slice("skills.".length)}_${day}_${activityId}`;
 export const claimEventId = (day: string, goal: GoalId, seq: number) => `goal_${day}_${goal}_${seq}`;

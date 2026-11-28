@@ -1,14 +1,15 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export function ComingSoon({
   icon,
   title,
   description,
+  back = { href: "/home", label: "Back to Home" },
 }: {
   icon: string;
   title: string;
   description: string;
+  back?: { href: string; label: string };
 }) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
@@ -22,9 +23,9 @@ export function ComingSoon({
       <p className="rounded-full bg-yellow-100 px-4 py-1 text-sm font-bold tracking-wide text-yellow-600 uppercase">
         Coming soon
       </p>
-      <Link href="/home" className="mt-4 w-full max-w-xs">
-        <Button variant="outline">Back to Home</Button>
-      </Link>
+      <ButtonLink href={back.href} variant="outline" fullWidth className="mt-4 max-w-xs">
+        {back.label}
+      </ButtonLink>
     </main>
   );
 }

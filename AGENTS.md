@@ -114,9 +114,9 @@ landing page, not a redirect.)
   `src/components/auth/*Form.tsx`.
 - `src/app/(app)/` — route group for everything behind `RequireAuth`:
   `home/` (Rồng Con's homepage), `goals/` (the Goals tab), `vocab-srs/` and
-  `dictionary/`, `grammar/`, `community/` (all below), plus a stub page for
-  `skills/`, rendering `<ComingSoon />` with its own copy. Flesh it out in
-  place when it lands.
+  `dictionary/`, `grammar/`, `skills/`, `community/` (all below).
+  `<ComingSoon />` is the placeholder for a page whose content isn't built
+  yet (the three Skills activity pages); flesh them out in place.
 - `src/app/(app)/layout.tsx` renders `AppHeader` (logo + user greeting +
   logout) and wraps children in `RequireAuth`. `src/app/(app)/error.tsx`
   catches a page that crashes while rendering ("Try again" / "Go Home",
@@ -625,10 +625,11 @@ One XP ledger for the whole app, in `src/lib/xp/` (pure and tested in
   `levelFor`, `levelProgress` (XP into the level, to the next, fraction).
   XP keeps counting past Level 100.
 - `events.ts` — activity XP (Vocab card 1, new Grammar lesson 50, Grammar
-  review 10, Reading 30, Listening 30), the 100 a day flashcard cap, and
-  each event's deterministic id: `vocab_{day}_{card}`,
+  review 10, Reading 30, Writing 30, Listening 30), the 100 a day flashcard
+  cap, and each event's deterministic id: `vocab_{day}_{card}`,
   `grammar-new_{lesson}`, `grammar-review_{day}_{lesson}`,
-  `reading_{day}_{id}`, `listening_{day}_{id}`, `goal_{day}_{goal}_{seq}`.
+  `reading_{day}_{id}`, `writing_{day}_{id}`, `listening_{day}_{id}`,
+  `goal_{day}_{goal}_{seq}`.
   The id is what makes every award idempotent.
 - `plan.ts` — the pure planner: given the total, the day record and the
   goals, what one award or claim writes (or null). A Vocab card pays once
@@ -667,14 +668,16 @@ One XP ledger for the whole app, in `src/lib/xp/` (pure and tested in
 compact card per goal (Grammar, Vocab, Skills), sized so the whole page
 fits one screen without scrolling (a 390×664 phone viewport, Safari with
 its toolbars, and a 1280×720 laptop; keep it that way when adding to it).
-Each card has its title, its bonus badge ("Big goal · +30 XP", or "Goal
-off · 0 XP"), the target in words ("15 new flashcards per day") and a
+Each card has its title, its bonus badge (gold, deeper for bigger bonuses:
+"Big goal  +30 XP", or a neutral "Goal off  0 XP"; `tierBadge` and
+`TIER_PILL`), the target in words ("15 new flashcards per day") and a
 selector (`GoalSelector`): a 0 button and five
 numbered blocks, like a game's volume bar. Grammar and Skills offer 1 to
 5, Vocab 5, 10, 15, 20, 25 (`TARGET_CHOICES` in `goalSelectors.ts`).
 Picking a block fills it and every block before it; filled blocks darken
-with difficulty (`rampColor`, `goal-selector.css`) and their numbers
-switch between dark and white for contrast (`blockTextColor`). Each
+with difficulty (`rampColor`, `goal-selector.css`) and their numbers are
+always white (`blockTextColor`; a deliberate choice that falls short of
+WCAG contrast on the two palest blocks). Each
 selector is one radio group: one Tab stop, the arrow keys (and Home/End)
 move the selection. There are no on/off switches: 0 saves `enabled:
 false` and keeps the last target, a block saves `enabled: true` with that
@@ -694,6 +697,31 @@ them to the choices. A goal that's on with a saved target that isn't a
 choice shows its nearest choice (`snapTarget`, `formFromSaved`) and a
 note on its card, and counts as an unsaved change; nothing is written
 until the learner saves.
+
+## Skills tab
+
+`/skills` (`SkillsScreen`, `src/components/skills/`): "Today's goal" and
+three cards, Reading, Writing and Listening. The cards and page wrapper
+copy Home's "Let's học!" section (its `.nav-card` styles from
+`companion.css`, inside a `jv-root` wrapper), so they look exactly alike;
+keep them in step if Home's cards change. The skills, their colours and
+icons are `SKILLS` in `src/lib/skills/skills.ts` (Reading's open book uses a
+1.75 stroke so its bottom lines stay apart at card size).
+
+**Today's goal** reads the same XP ledger as Home (`useSkillsGoal`: the
+saved goals plus today's day record, one-time reads), worked out by
+`skillsGoalStatus` (pure, tested): off (it says so and links to Goals),
+going ("1 of 2 activities done"), reached ("Goal reached!" with a link to
+feed Rồng Con on Home) or fed (claimed on Home). It measures against
+today's locked target once the goal is active, like Home. The badge shows
+only the bonus ("+20 XP"), never the tier name, so a goal never reads as
+"medium"; its colour is the Goals tab's for that tier (`TIER_PILL`).
+
+**The activities aren't built yet.** `/skills/reading`, `/skills/writing`
+and `/skills/listening` are `<ComingSoon />` pages linking back to Skills.
+A finished activity must call `completeSkill(uid, kind, activityId)` with
+`skills.reading`, `skills.writing` or `skills.listening`: 30 XP, once per
+activity a day, and one towards today's Skills goal.
 
 ## Teachers and lessons
 

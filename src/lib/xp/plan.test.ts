@@ -69,13 +69,16 @@ describe("activity XP", () => {
     expect(planGrammarLesson(c, "L1", "2026-11-1", true)).toBeNull();
   });
 
-  it("pays Reading and Listening 30 each, once per activity a day, both counting toward Skills", () => {
+  it("pays Reading, Writing and Listening 30 each, once per activity a day, all counting toward Skills", () => {
     let c = ctx();
     c = after(c, planSkill(c, "skills.reading", "a", false));
+    const writing = planSkill(c, "skills.writing", "a", false)!;
+    expect(writing.event).toMatchObject({ id: "writing_2026-11-8_a", kind: "skills.writing", amount: 30 });
+    c = after(c, writing);
     c = after(c, planSkill(c, "skills.listening", "a", false));
     expect(planSkill(c, "skills.reading", "a", true)).toBeNull();
-    expect(c.total.total).toBe(60);
-    expect(c.day.done.skills).toBe(2);
+    expect(c.total.total).toBe(90);
+    expect(c.day.done.skills).toBe(3);
   });
 });
 

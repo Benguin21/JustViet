@@ -8,7 +8,7 @@ import { GoalSelector } from "./GoalSelector";
  * The badge beside each target: gold for bonus XP (rewards are gold, like coins and stars), deeper
  * for bigger bonuses, and always in words too. Starter earns nothing, so it's neutral like Off.
  */
-const TIER_PILL: Record<TierName | "Off", string> = {
+export const TIER_PILL: Record<TierName | "Off", string> = {
   Off: "bg-surface text-ink-500 ring-1 ring-ink-300/60",
   Starter: "bg-surface text-ink-500 ring-1 ring-ink-300/60",
   Small: "bg-yellow-100 text-ink-900 ring-1 ring-yellow-300",
