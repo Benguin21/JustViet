@@ -57,18 +57,14 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
         <h2 id="skills-goal-title" style={css({ margin: "0", fontFamily: "var(--font-heading), sans-serif", fontSize: "18px", lineHeight: "24px", fontWeight: "800" })}>
           Today’s goal
         </h2>
-        {on ? (
+        {on && (
           <span
             className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide ${TIER_PILL[goalTier("skills", on.target).name]}`}
             data-testid="skills-goal-bonus"
           >
             +{on.bonus} XP
           </span>
-        ) : status?.state === "off" ? (
-          <span className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide ${TIER_PILL.Off}`}>
-            Goal off
-          </span>
-        ) : null}
+        )}
       </div>
 
       {error ? (
@@ -82,7 +78,7 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
         <ProgressBar done={0} target={1} />
       ) : status.state === "off" ? (
         <div style={css({ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" })}>
-          <span style={LINE}>Turn on a Skills goal to earn bonus XP.</span>
+          <span style={LINE}>Turn on a Skills goal to earn bonus XP when you complete activities.</span>
           <ButtonLink href="/goals" size="sm" className={SMALL_BUTTON}>
             Set a goal
           </ButtonLink>

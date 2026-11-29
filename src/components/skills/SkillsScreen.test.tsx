@@ -48,10 +48,10 @@ describe("SkillsScreen", () => {
     expect(screen.queryByRole("link", { name: "Feed Rồng Con" })).toBeNull();
   });
 
-  it("says the goal is off and offers a button to the Goals tab, with no bonus shown", () => {
+  it("invites turning the goal on, with a button to the Goals tab and no badge", () => {
     const box = show({ state: "off" });
-    expect(box.textContent).toContain("Goal off");
-    expect(box.textContent).toContain("Turn on a Skills goal to earn bonus XP.");
+    expect(box.textContent).not.toContain("Goal off");
+    expect(box.textContent).toContain("Turn on a Skills goal to earn bonus XP when you complete activities.");
     expect(screen.getByRole("link", { name: "Set a goal" }).getAttribute("href")).toBe("/goals");
     expect(screen.queryByTestId("skills-goal-bonus")).toBeNull();
     expect(screen.queryByRole("progressbar")).toBeNull();
