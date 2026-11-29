@@ -26,7 +26,7 @@ const FED_PILL =
 // case. The text colour is forced because companion.css colours every link in .jv-root, and its
 // unlayered rule beats Tailwind's utilities.
 const FEED_BUTTON =
-  "!rounded-full !px-3 !py-0.5 !text-sm !leading-5 !normal-case !tracking-normal !border-b-2 active:!border-b !border-[#2f6b55] !bg-[#4f9a78] !text-white hover:!bg-[#5aa985] hover:!text-white active:!bg-[#4f9a78]";
+  "!rounded-full !px-3 !py-0.5 !text-xs !leading-5 !normal-case !tracking-normal !border-b-2 active:!border-b !border-[#2f6b55] !bg-[#4f9a78] !text-white hover:!bg-[#5aa985] hover:!text-white active:!bg-[#4f9a78]";
 
 /** The Skills tab: today's Skills goal, then Reading, Writing and Listening. */
 export function SkillsScreen() {
