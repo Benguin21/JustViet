@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { TIER_PILL } from "@/components/goals/GoalCard";
 import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { goalTier } from "@/lib/companion/goals";
 import { SKILLS, progressText, type SkillDef, type SkillsGoalStatus } from "@/lib/skills/skills";
 import { useSkillsGoal } from "@/lib/skills/useSkillsGoal";
@@ -18,11 +19,14 @@ const MAIN = css({ width: "100%", maxWidth: "1080px", margin: "0 auto", padding:
 const BOX = css({ background: "#ffffff", border: "2px solid #f3dcc8", borderRadius: "24px", padding: "16px 20px", display: "flex", flexDirection: "column", gap: "10px" });
 const LINE = css({ fontSize: "14px", lineHeight: "20px", fontWeight: "800", color: "#6b4a38" });
 const LINK = css({ color: "#2f6b55", textDecoration: "underline", textUnderlineOffset: "3px" });
-// The small green pill beside the count once the goal is reached: the Feed Rồng Con link, then
-// "Rồng Con is fed". The text colour is forced because companion.css colours every link in
-// .jv-root, and its unlayered rule beats Tailwind's utilities.
-const GREEN_PILL =
-  "inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e6f2ea] px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide !text-[#2f6b55] ring-1 ring-[#4f9a78]/50";
+// "Rồng Con is fed", the small green pill beside the count once the goal's bonus is claimed.
+const FED_PILL =
+  "inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e6f2ea] px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide text-[#2f6b55] ring-1 ring-[#4f9a78]/50";
+// Feed Rồng Con: a raised Button the size of that pill, in the progress bar's green and normal
+// case. The text colour is forced because companion.css colours every link in .jv-root, and its
+// unlayered rule beats Tailwind's utilities.
+const FEED_BUTTON =
+  "!rounded-full !px-3 !py-0.5 !text-sm !leading-5 !normal-case !tracking-normal !border-b-2 active:!border-b !border-[#2f6b55] !bg-[#4f9a78] !text-white hover:!bg-[#5aa985] hover:!text-white active:!bg-[#4f9a78]";
 
 /** The Skills tab: today's Skills goal, then Reading, Writing and Listening. */
 export function SkillsScreen() {
@@ -89,11 +93,11 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
           <div style={css({ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" })}>
             <span style={LINE}>{progressText(status.done, status.target)}</span>
             {status.state === "reached" ? (
-              <Link href="/home" className={`${GREEN_PILL} transition-colors hover:bg-[#d4ebdc] hover:!text-[#2f6b55]`}>
+              <ButtonLink href="/home" size="sm" className={FEED_BUTTON}>
                 Feed Rồng Con
-              </Link>
+              </ButtonLink>
             ) : status.state === "fed" ? (
-              <span className={GREEN_PILL}>
+              <span className={FED_PILL}>
                 <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                   <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

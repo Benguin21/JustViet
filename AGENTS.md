@@ -712,8 +712,8 @@ icons are `SKILLS` in `src/lib/skills/skills.ts` (Reading's open book uses a
 saved goals plus today's day record, one-time reads), worked out by
 `skillsGoalStatus` (pure, tested): off (it says so and links to Goals),
 going ("1 of 2 activities done"), reached (the count stays, with a small
-green "Feed Rồng Con" pill linking to Home) or fed (claimed on Home; the
-pill becomes "✓ Rồng Con is fed"). It measures against
+raised green "Feed Rồng Con" button linking to Home) or fed (claimed on
+Home; the button becomes a green "✓ Rồng Con is fed" pill). It measures against
 today's locked target once the goal is active, like Home. The badge shows
 only the bonus ("+20 XP"), never the tier name, so a goal never reads as
 "medium"; its colour is the Goals tab's for that tier (`TIER_PILL`).
