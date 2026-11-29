@@ -710,8 +710,9 @@ icons are `SKILLS` in `src/lib/skills/skills.ts` (Reading's open book uses a
 
 **Today's goal** reads the same XP ledger as Home (`useSkillsGoal`: the
 saved goals plus today's day record, one-time reads), worked out by
-`skillsGoalStatus` (pure, tested): off (it says so and links to Goals),
-going ("1 of 2 activities done"), reached (the count stays, with a small
+`skillsGoalStatus` (pure, tested): off (a neutral "Goal off" badge and a
+"Set a goal" button to the Goals tab), going ("1 of 2 activities done"),
+reached (the count stays, with a small
 raised green "Feed Rồng Con" button linking to Home) or fed (claimed on
 Home; the button goes and just the count stays). It measures against
 today's locked target once the goal is active, like Home. The badge shows

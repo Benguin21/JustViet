@@ -18,11 +18,10 @@ const ROOT = css({ flex: "1 0 auto", display: "flex", flexDirection: "column", b
 const MAIN = css({ width: "100%", maxWidth: "1080px", margin: "0 auto", padding: "28px 20px 56px", display: "flex", flexDirection: "column", gap: "20px" });
 const BOX = css({ background: "#ffffff", border: "2px solid #f3dcc8", borderRadius: "24px", padding: "16px 20px", display: "flex", flexDirection: "column", gap: "10px" });
 const LINE = css({ fontSize: "14px", lineHeight: "20px", fontWeight: "800", color: "#6b4a38" });
-const LINK = css({ color: "#2f6b55", textDecoration: "underline", textUnderlineOffset: "3px" });
-// Feed Rồng Con, beside the count once the goal is reached: a small raised Button in the progress
-// bar's green and normal case. The text colour is forced because companion.css colours every link
-// in .jv-root, and its unlayered rule beats Tailwind's utilities.
-const FEED_BUTTON =
+// The goal box's small raised buttons (Feed Rồng Con, Set a goal), in the progress bar's green and
+// normal case. The text colour is forced because companion.css colours every link in .jv-root,
+// and its unlayered rule beats Tailwind's utilities.
+const SMALL_BUTTON =
   "!rounded-full !px-3 !py-0.5 !text-xs !leading-5 !normal-case !tracking-normal !border-b-2 active:!border-b !border-[#2f6b55] !bg-[#4f9a78] !text-white hover:!bg-[#5aa985] hover:!text-white active:!bg-[#4f9a78]";
 
 /** The Skills tab: today's Skills goal, then Reading, Writing and Listening. */
@@ -58,14 +57,18 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
         <h2 id="skills-goal-title" style={css({ margin: "0", fontFamily: "var(--font-heading), sans-serif", fontSize: "18px", lineHeight: "24px", fontWeight: "800" })}>
           Today’s goal
         </h2>
-        {on && (
+        {on ? (
           <span
             className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide ${TIER_PILL[goalTier("skills", on.target).name]}`}
             data-testid="skills-goal-bonus"
           >
             +{on.bonus} XP
           </span>
-        )}
+        ) : status?.state === "off" ? (
+          <span className={`inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide ${TIER_PILL.Off}`}>
+            Goal off
+          </span>
+        ) : null}
       </div>
 
       {error ? (
@@ -78,19 +81,19 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
       ) : !status ? (
         <ProgressBar done={0} target={1} />
       ) : status.state === "off" ? (
-        <span style={LINE}>
-          Your Skills goal is off.{" "}
-          <Link href="/goals" style={LINK}>
-            Set one in Goals
-          </Link>
-        </span>
+        <div style={css({ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" })}>
+          <span style={LINE}>Turn on a Skills goal to earn bonus XP.</span>
+          <ButtonLink href="/goals" size="sm" className={SMALL_BUTTON}>
+            Set a goal
+          </ButtonLink>
+        </div>
       ) : (
         <>
           <ProgressBar done={status.done} target={status.target} />
           <div style={css({ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" })}>
             <span style={LINE}>{progressText(status.done, status.target)}</span>
             {status.state === "reached" ? (
-              <ButtonLink href="/home" size="sm" className={FEED_BUTTON}>
+              <ButtonLink href="/home" size="sm" className={SMALL_BUTTON}>
                 Feed Rồng Con
               </ButtonLink>
             ) : null}
