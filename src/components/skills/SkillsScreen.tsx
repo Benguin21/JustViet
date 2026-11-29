@@ -36,7 +36,7 @@ export function SkillsScreen() {
         <header>
           <h1 style={css({ margin: "0", fontFamily: "var(--font-heading), sans-serif", fontSize: "24px", lineHeight: "30px", fontWeight: "800" })}>Skills</h1>
           <p style={css({ margin: "4px 0 0", fontSize: "15px", lineHeight: "22px", fontWeight: "600", color: "#6b4a38" })}>
-            Pick a skill to practice. Each one counts toward today’s Skills goal.
+            Learn reading, writing and listening skills with short, fun exercises. Pick a skill to practice!
           </p>
         </header>
 
