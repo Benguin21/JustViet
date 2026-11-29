@@ -34,15 +34,18 @@ describe("SkillsScreen", () => {
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("1");
   });
 
-  it("sends a reached goal to Home to feed Rồng Con, and says so once it's fed", () => {
-    show({ state: "reached", done: 2, target: 2, bonus: 20 });
-    expect(screen.getByText("Feed Rồng Con on Home").getAttribute("href")).toBe("/home");
+  it("keeps the count once the goal is reached, beside a Feed Rồng Con link to Home", () => {
+    const box = show({ state: "reached", done: 2, target: 2, bonus: 20 });
+    expect(box.textContent).toContain("2 of 2 activities done");
+    expect(box.textContent).not.toContain("Goal reached");
+    expect(screen.getByRole("link", { name: "Feed Rồng Con" }).getAttribute("href")).toBe("/home");
   });
 
-  it("says when Rồng Con has already been fed", () => {
+  it("says when Rồng Con has already been fed, still with the count", () => {
     const box = show({ state: "fed", done: 2, target: 2, bonus: 20 });
-    expect(box.textContent).toContain("Rồng Con has been fed");
-    expect(screen.queryByText("Feed Rồng Con on Home")).toBeNull();
+    expect(box.textContent).toContain("2 of 2 activities done");
+    expect(box.textContent).toContain("Rồng Con is fed");
+    expect(screen.queryByRole("link", { name: "Feed Rồng Con" })).toBeNull();
   });
 
   it("points to Goals when the Skills goal is off, with no bonus shown", () => {

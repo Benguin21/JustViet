@@ -17,8 +17,12 @@ const ROOT = css({ flex: "1 0 auto", display: "flex", flexDirection: "column", b
 const MAIN = css({ width: "100%", maxWidth: "1080px", margin: "0 auto", padding: "28px 20px 56px", display: "flex", flexDirection: "column", gap: "20px" });
 const BOX = css({ background: "#ffffff", border: "2px solid #f3dcc8", borderRadius: "24px", padding: "16px 20px", display: "flex", flexDirection: "column", gap: "10px" });
 const LINE = css({ fontSize: "14px", lineHeight: "20px", fontWeight: "800", color: "#6b4a38" });
-const DONE_LINE = css({ ...LINE, color: "#2f6b55" });
 const LINK = css({ color: "#2f6b55", textDecoration: "underline", textUnderlineOffset: "3px" });
+// The small green pill beside the count once the goal is reached: the Feed Rồng Con link, then
+// "Rồng Con is fed". The text colour is forced because companion.css colours every link in
+// .jv-root, and its unlayered rule beats Tailwind's utilities.
+const GREEN_PILL =
+  "inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e6f2ea] px-2.5 py-0.5 text-xs leading-5 font-extrabold tracking-wide !text-[#2f6b55] ring-1 ring-[#4f9a78]/50";
 
 /** The Skills tab: today's Skills goal, then Reading, Writing and Listening. */
 export function SkillsScreen() {
@@ -82,18 +86,21 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
       ) : (
         <>
           <ProgressBar done={status.done} target={status.target} />
-          {status.state === "going" ? (
+          <div style={css({ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" })}>
             <span style={LINE}>{progressText(status.done, status.target)}</span>
-          ) : status.state === "reached" ? (
-            <span style={DONE_LINE}>
-              Goal reached!{" "}
-              <Link href="/home" style={LINK}>
-                Feed Rồng Con on Home
+            {status.state === "reached" ? (
+              <Link href="/home" className={`${GREEN_PILL} transition-colors hover:bg-[#d4ebdc] hover:!text-[#2f6b55]`}>
+                Feed Rồng Con
               </Link>
-            </span>
-          ) : (
-            <span style={DONE_LINE}>Goal reached! Rồng Con has been fed.</span>
-          )}
+            ) : status.state === "fed" ? (
+              <span className={GREEN_PILL}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                Rồng Con is fed
+              </span>
+            ) : null}
+          </div>
         </>
       )}
     </section>
