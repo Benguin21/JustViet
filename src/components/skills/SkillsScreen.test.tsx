@@ -41,10 +41,10 @@ describe("SkillsScreen", () => {
     expect(screen.getByRole("link", { name: "Feed Rồng Con" }).getAttribute("href")).toBe("/home");
   });
 
-  it("says when Rồng Con has already been fed, still with the count", () => {
+  it("shows just the count once Rồng Con has been fed on Home", () => {
     const box = show({ state: "fed", done: 2, target: 2, bonus: 20 });
     expect(box.textContent).toContain("2 of 2 activities done");
-    expect(box.textContent).toContain("Rồng Con is fed");
+    expect(box.textContent).not.toContain("fed");
     expect(screen.queryByRole("link", { name: "Feed Rồng Con" })).toBeNull();
   });
 
