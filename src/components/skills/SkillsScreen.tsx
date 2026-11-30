@@ -34,8 +34,9 @@ export function SkillsScreen() {
     <div className="jv-root" style={ROOT}>
       <main style={MAIN}>
         <header>
-          <h1 style={css({ margin: "0", fontFamily: "var(--font-heading), sans-serif", fontSize: "24px", lineHeight: "30px", fontWeight: "800" })}>Skills</h1>
-          <p style={css({ margin: "4px 0 0", fontSize: "15px", lineHeight: "22px", fontWeight: "600", color: "#6b4a38" })}>
+          {/* The same heading and subtitle as the Goals tab. */}
+          <h1 className="font-heading text-2xl leading-8 font-extrabold text-ink-900 sm:text-3xl sm:leading-9">Skills</h1>
+          <p className="text-sm leading-5 font-semibold text-ink-500 sm:text-base sm:leading-6">
             Learn reading, writing and listening skills with short, fun exercises. Pick a skill to practice!
           </p>
         </header>
