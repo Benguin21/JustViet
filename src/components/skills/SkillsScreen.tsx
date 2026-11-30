@@ -58,7 +58,7 @@ function GoalBox({ status, error, retry }: { status: SkillsGoalStatus | null; er
   return (
     <section aria-labelledby="skills-goal-title" aria-busy={!status && !error} style={BOX} data-testid="skills-goal">
       <div style={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" })}>
-        <h2 id="skills-goal-title" style={css({ margin: "0", fontFamily: "var(--font-heading), sans-serif", fontSize: "18px", lineHeight: "24px", fontWeight: "800" })}>
+        <h2 id="skills-goal-title" className="font-heading text-xl leading-7 font-extrabold text-ink-900">
           Today’s goal
         </h2>
         {on && (
